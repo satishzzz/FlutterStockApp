@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:my_shopping_app/data/repositories/stock_repository.dart';
 import 'package:my_shopping_app/logic/cubits/favourite_cubit.dart';
+import 'package:my_shopping_app/logic/cubits/stock_cubit.dart';
 import 'package:my_shopping_app/presentation/screens/favourite_screen.dart';
 import 'package:my_shopping_app/presentation/screens/notification_screen.dart';
 import 'package:my_shopping_app/presentation/screens/profile_screen.dart';
 import 'package:my_shopping_app/presentation/screens/settings_screen.dart';
+import 'package:my_shopping_app/presentation/screens/stock_screen.dart';
 
 import 'data/models/product.dart';
 import 'data/prefs/SharedPrefsHelper.dart';
@@ -32,6 +35,7 @@ void main() async {
 
 final _authRepository = AuthRepository();
 final _productRepository = ProductRepository();
+final _stockRepository = StockRepository();
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
@@ -46,6 +50,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (_) => CartCubit()),
         BlocProvider(create: (_) => ProfileCubit(_productRepository)),
         BlocProvider(create: (_) => FavouriteCubit(_productRepository)),
+        BlocProvider(create: (_) => StockCubit(_stockRepository))
       ],
       child: AppRouter(),
     );
@@ -56,7 +61,8 @@ class AppRouter extends StatelessWidget {
   AppRouter({Key? key}) : super(key: key);
 
   final GoRouter _router = GoRouter(
-    initialLocation: '/splash',
+    //initialLocation: '/splash',
+    initialLocation: '/stock',
     routes: [
       GoRoute(
         path: '/splash',
@@ -99,6 +105,7 @@ class AppRouter extends StatelessWidget {
       GoRoute(path: '/favourite', builder: (context, state) => FavouriteScreen()),
       GoRoute(path: '/cart', builder: (context, state) => const CartDetailsScreen()),
       GoRoute(path: '/razorpay', builder: (context, state) => const RazorpayScreen()),
+      GoRoute(path: '/stock', builder: (context, state) => StockScreen()),
     ],
     errorBuilder: (context, state) => const Scaffold(body: Center(child: Text('Page not found'))),
   );
