@@ -1,0 +1,8 @@
+- [x] Update `StockScreen` UI
+    - [x] Implement responsive layout (ConstrainedBox)
+    - [x] Add Card and styling
+    - [x] Add icons and clear functionality to TextFields
+    - [x] Add loading state logic (disable buttons/fields)
+    - [x] Add Clear Form action
+- [x] Verify UI on multiple screen sizes (simulated)
+- [x] Final code analysis
